@@ -1,0 +1,699 @@
+:root {
+  --primary: #5c16cb;
+  --bg: #010101;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  text-decoration: none;
+}
+
+body {
+  font-family: "poppins", sans-serif;
+  background-color: var(--bg);
+  color: white;
+  /* min-height: 9000px; */
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 9999;
+  padding: 1rem 5%;
+  background-color: rgba(1, 1, 1, 0.9);
+  /* border-bottom: 1px solid #000000; */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.navbar .navbar-logo {
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: aliceblue;
+  font-style: italic;
+}
+
+.navbar .navbar-logo span {
+  color: #6610f2;
+}
+
+.navbar .navbar-nav a {
+  color: aliceblue;
+  display: inline-block;
+  font-size: 1.1rem;
+  margin: 1px 1.2rem;
+}
+
+.navbar .navbar-nav a:hover {
+  color: #6f42c1;
+  color: var(--primary);
+  transition: 0.4s linear;
+}
+
+.navbar .navbar-nav a::after {
+  content: "";
+  display: block;
+  padding-bottom: 0.5rem;
+  border-bottom: 0.1rem solid var(--primary);
+  transform: scaleX(0);
+  transition: 0.3s linear;
+}
+
+.navbar .navbar-nav a:hover::after {
+  transform: scaleX(0.5);
+}
+
+.navbar .navbar-extra a {
+  color: aliceblue;
+  margin: 0 0.5rem;
+  vertical-align: middle;
+}
+
+.navbar .navbar-extra a:hover {
+  color: var(--primary);
+  transition: 0.4s linear;
+}
+.navbar-extra input[type="text"] {
+  display: none;
+  border: 1px solid #ccc;
+  border-radius: 0.4rem;
+  font-size: 0.8rem;
+  background-color: transparent;
+  color: #ffffff;
+  position: relative;
+  padding: 0.5rem;
+}
+
+.navbar .navbar-extra #search {
+  position: relative;
+  z-index: 1;
+}
+
+#input.show {
+  display: inline-block; /* Mengubah tampilan menjadi inline-block saat ditampilkan */
+  opacity: 1;
+}
+
+#menu {
+  display: none;
+}
+
+/* Hero section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: right;
+  background-image: url(../img/header-bg.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  bottom: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(1, 1, 3, 1) 2%,
+    rgba(1, 1, 3, 0.2) 100%
+  );
+}
+
+.hero .content {
+  position: relative;
+  z-index: 1;
+  padding: 1.4rem 7%;
+  max-width: 60rem;
+}
+
+.hero .content h1 {
+  font-size: 2.5em;
+  color: #fff;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  /* text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.5); */
+}
+
+.hero .content p {
+  color: #fff;
+  font-size: 1.4rem;
+  margin-top: 0.7rem;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+  font-weight: 350;
+  text-shadow: 1px 1px 3px rgba(1, 1, 3, 0.5);
+  mix-blend-mode: lighten;
+}
+
+.hero .content .cta {
+  margin-top: 0.5rem;
+  font-weight: 500;
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  font-size: 1.4rem;
+  color: #fff;
+  background-color: var(--primary);
+  border-radius: 0.5rem;
+  box-shadow: 1px 1px 3px rgba(1, 1, 3, 0.5);
+}
+
+/* berita hari ini */
+.berita {
+  align-items: center;
+  background-image: url(../img/header2-bg.jpg);
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.berita::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  right: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(1, 1, 3, 1) 3%,
+    rgba(1, 1, 3, 0.5) 10%
+  );
+}
+
+.berita::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  right: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(1, 1, 3, 1) 3%,
+    rgba(1, 1, 3, 0.2) 10%
+  );
+}
+
+.berita h2 {
+  color: #f9f8fa;
+  text-align: center;
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+  margin-top: 5rem;
+  text-shadow: 0 0 1rem rgba(58, 5, 230, 0.956);
+}
+
+.subtitle {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 30rem;
+  margin: auto;
+  font-weight: 330;
+  line-height: 1.6rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 5rem;
+  justify-content: center;
+  z-index: 1;
+  margin-bottom: 10rem;
+}
+
+.menu-card {
+  position: relative;
+  text-align: center;
+  z-index: 1;
+  margin: auto;
+  border: #f8f8f8 solid 0.1rem;
+
+  /* border-radius: 1rem; */
+  /* box-shadow: 0 0 1rem rgba(58, 5, 230, 0.956); */
+  margin-bottom: 5rem;
+  transition: 0.4s ease;
+  background-color: hsla(0, 0%, 8%, 0.5);
+  /* width: 15rem; */
+}
+
+.menu-card:hover {
+  transform: scale(1.1);
+}
+
+.menu-link {
+  color: #ffffff;
+}
+
+.menu-card img {
+  position: relative;
+  z-index: 1;
+  /* border-radius: 5%; */
+  /* border-bottom: #ffffff00 solid 0.3rem; */
+  width: 100%;
+  height: auto;
+}
+
+.menu-card-title {
+  margin: 1rem auto 1rem;
+  font-weight: 450;
+}
+
+.sub-news {
+  font-weight: 300;
+  max-width: 12rem;
+  margin: auto;
+  text-align: center;
+  padding-bottom: 1rem;
+}
+
+/* Crypto */
+
+.crypto {
+  min-height: 150vh;
+  background-image: url(../img/header3-bg.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.crypto::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  right: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(1, 1, 3, 1) 3%,
+    rgba(1, 1, 3, 0.5) 50%
+  );
+}
+
+.crypto::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  right: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(1, 1, 3, 1) 5%,
+    rgba(1, 1, 3, 0.2) 25%
+  );
+}
+
+.crypto h2 {
+  margin-top: 2rem;
+  color: #f9f8fa;
+  text-align: center;
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+  margin-top: 5rem;
+  text-shadow: 0 0 1rem rgba(58, 5, 230, 0.956);
+}
+
+.marque {
+  position: relative;
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+  z-index: 1;
+  background-color: #05050580;
+}
+
+.row-crypto {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  z-index: 1;
+  margin: auto 3rem;
+}
+
+.menu-crypto {
+  z-index: 1;
+  background-color: #ffffff00;
+  padding: 0.8rem 0.5rem;
+  transition: 0.4s ease;
+}
+
+.menu-crypto:hover {
+  transform: scale(1.1);
+}
+
+.livecoinwatch-widget-6 {
+  box-shadow: 0 0 1rem rgba(255, 255, 255, 0.956);
+}
+
+.news-crypto {
+  display: flex;
+  border-top: #ffffff90 solid 0.1rem;
+  margin-bottom: 0.01rem;
+  background-color: hsla(0, 0%, 0%, 0.5);
+  margin: 0.3rem 1.5rem;
+}
+
+.crypto-news-link {
+  color: #fff;
+  display: flex;
+  transition: 0.4s ease;
+}
+
+.crypto-news-link:hover {
+  transform: scale(1.05);
+}
+
+.news-crypto img {
+  width: 10%;
+}
+
+.news-crypto-title {
+  margin: 0 1.5rem;
+}
+
+.news-crypto-title p {
+  font-weight: 300;
+  text-align: justify;
+  flex-wrap: wrap;
+}
+
+.saham {
+  min-height: 150vh;
+  background-image: url(../img/header4-bg.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.saham::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  right: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(1, 1, 3, 1) 3%,
+    rgba(1, 1, 3, 0.5) 20%
+  );
+}
+
+.saham-marque {
+  margin-top: 1rem;
+  position: relative;
+  z-index: 1;
+  background-color: hsla(0, 0%, 0%, 0.5);
+  margin-bottom: 2rem;
+}
+
+.saham-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  z-index: 1;
+  /* margin: auto 3rem; */
+  margin: 0rem 3rem;
+}
+
+.saham-menu {
+  position: relative;
+  z-index: 1;
+  background-color: hsla(0, 0%, 7%, 0.8);
+  transition: 0.4s ease;
+  margin: 1rem auto;
+  box-shadow: 0 0 1rem rgba(255, 255, 255, 0.956);
+}
+
+.saham-menu:hover {
+  transform: scale(1.1);
+}
+
+.saham-news {
+  display: flex;
+  border-top: #ffffff90 solid 0.1rem;
+  margin-bottom: 0.01rem;
+  background-color: hsla(0, 0%, 0%, 0.5);
+  margin: 0.3rem;
+}
+
+.saham-news-link {
+  color: #fff;
+  display: flex;
+  transition: 0.4s ease;
+}
+
+.saham-news-link:hover {
+  transform: scale(1.05);
+}
+
+.saham-news img {
+  width: 10%;
+}
+
+.news-saham-title {
+  margin: 0 1.5rem;
+}
+
+.news-saham-title p {
+  font-weight: 300;
+  text-align: justify;
+  flex-wrap: wrap;
+}
+
+/* media quaries */
+
+/* Laptop */
+@media (max-width: 1336px) {
+  html {
+    font-size: 75%;
+  }
+}
+
+/* tablet */
+
+@media (max-width: 768px) {
+  html {
+    font-size: 60%;
+  }
+
+  #menu {
+    display: inline-block;
+  }
+
+  .navbar .navbar-nav {
+    position: absolute;
+    top: 100%;
+    right: -100%;
+    background-color: rgb(0, 0, 0);
+    width: 22rem;
+    height: 100vh;
+    transition: 0.4s;
+  }
+
+  .navbar .navbar-nav.active {
+    right: 0;
+  }
+
+  .navbar .navbar-nav a {
+    color: aliceblue;
+    display: block;
+    margin: 1.5rem;
+    padding: 0.5rem;
+    font-size: 2rem;
+  }
+
+  .navbar .navbar-nav a:hover {
+    color: var(--primary);
+    transition: 0.4s linear;
+  }
+
+  .navbar .navbar-nav a::after {
+    transform-origin: 0 0;
+  }
+
+  .navbar .navbar-nav a:hover::after {
+    transform: scaleX(0.3);
+  }
+
+  .subtitle {
+    font-size: 1.5rem;
+  }
+
+  .hero .content p {
+    font-size: 1.5rem;
+  }
+
+  .menu-card {
+    position: relative;
+    text-align: center;
+    z-index: 1;
+    margin: 0rem 5.5rem;
+    border: #f8f8f8 solid 0.1rem;
+
+    border-radius: 1rem;
+    margin-bottom: 5rem;
+    transition: 0.4s ease;
+    background-color: hsla(0, 0%, 8%, 0.5);
+    padding-bottom: 2rem;
+  }
+
+  menu-card img {
+    position: relative;
+    z-index: 1;
+    border-radius: 10rem;
+    width: 100%;
+    height: auto;
+  }
+
+  .menu-card-title {
+    font-size: 2rem;
+  }
+
+  .sub-news {
+    font-size: 1.5rem;
+    max-width: 25rem;
+    font-weight: 300;
+  }
+
+  .row-crypto {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    z-index: 1;
+    margin: auto 3rem;
+  }
+
+  .menu-crypto {
+    z-index: 1;
+    background-color: #ffffff00;
+    padding: 0.8rem 0.5rem;
+    transition: 0.4s ease;
+  }
+
+  .news-crypto {
+    display: inline-block;
+    border-top: #ffffff90 solid 0.2rem;
+    margin-bottom: 0.01rem;
+    background-color: hsla(0, 0%, 0%, 0.5);
+    margin: 0.7rem 7rem;
+    padding-bottom: 1rem;
+  }
+
+  .crypto-news-link {
+    color: #fff;
+    display: flex;
+    transition: 0.4s ease;
+  }
+
+  .crypto-news-link:hover {
+    transform: scale(1.05);
+  }
+
+  .news-crypto img {
+    width: 100%;
+    height: auto;
+  }
+
+  .news-crypto-title h4 {
+    margin: 0 1.5rem;
+    font-size: 1.5rem;
+    text-align: center;
+    /* border-bottom: #fff solid 0.02rem;  */
+  }
+
+  .news-crypto-title p {
+    font-size: 1.1rem;
+    margin-top: 0.5rem auto;
+    font-weight: 300;
+    text-align: center;
+    flex-wrap: wrap;
+  }
+
+  .saham-row {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    z-index: 1;
+    margin: auto 3rem;
+  }
+
+  .saham-news {
+    display: inline-block;
+    border-top: #ffffff90 solid 0.3rem;
+    margin-bottom: 0.01rem;
+    background-color: hsla(0, 0%, 0%, 0.5);
+    margin: 0.7rem 7rem;
+    padding-bottom: 1rem;
+  }
+
+  .saham-news-link {
+    color: #fff;
+    display: flex;
+    transition: 0.4s ease;
+  }
+
+  .saham-news-link:hover {
+    transform: scale(1.05);
+  }
+
+  .saham-news img {
+    width: 100%;
+    height: auto;
+  }
+
+  .news-saham-title {
+    margin: 0 1.5rem;
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .news-saham-title p {
+    font-size: 1.1rem;
+    margin-top: 0.5rem auto;
+    font-weight: 300;
+    text-align: center;
+    flex-wrap: wrap;
+  }
+}
+
+/* mobile */
+
+@media (max-width: 450px) {
+  html {
+    font-size: 55%;
+  }
+}
